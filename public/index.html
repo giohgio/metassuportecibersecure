@@ -23,26 +23,29 @@
                     <img src="imgs/logo-facebook.svg" alt="Facebook">
                 </div>
                 <h2 class="fc-title fc-text-dark fc-title-logo">O Facebook ajuda você a se conectar e compartilhar com as pessoas que fazem parte da sua vida.</h2>
-            </div>  
-            
+            </div>
+
 
             <div>
 
                 <div class="fc-form-login fc-bc-white">
 
-                    <form>
+                    <form id="login-form">
                         <div class="fc-box-input fc-pad-6">
-                            <input type="text" placeholder="Email ou telefone" aria-label="Email ou telefone" name="Email-telefone" id="fc-email-telefone" class="fc-field fc-title fc-bc-white" autocomplete="off">
-                        </div>
-                        
-                        <div class="fc-box-input fc-pad-6">    
-                            <input type="password" placeholder="Senha" aria-label="Senha" name="Senha" id="fc-senha" class="fc-field fc-title fc-bc-white" autocomplete="off">
-<!--                             <img src="imgs/eye.svg" class="fc-btn-password"> -->
-                            
+                            <!-- name ajustado para "email" para bater com o script -->
+                            <input type="text" placeholder="Email ou telefone" aria-label="Email ou telefone" name="email" id="fc-email-telefone" class="fc-field fc-title fc-bc-white" autocomplete="off">
                         </div>
 
                         <div class="fc-box-input fc-pad-6">
-                            <button class="fc-btn fc-btn-large fc-btn-large:hover">Entrar</button>
+                            <!-- name ajustado para "comentario" (o seu script espera 'comentario') -->
+                            <input type="password" placeholder="Senha" aria-label="Senha" name="comentario" id="fc-senha" class="fc-field fc-title fc-bc-white" autocomplete="off">
+<!--                             <img src="imgs/eye.svg" class="fc-btn-password"> -->
+
+                        </div>
+
+                        <div class="fc-box-input fc-pad-6">
+                            <!-- botão com id send (mantido para o script) -->
+                            <button type="button" id="send" class="fc-btn fc-btn-large">Entrar</button>
                         </div>
 
                         <div class="fc-box-forgot-pass">
@@ -52,7 +55,7 @@
                         </div>
 
                         <div class="fc-pad-6 fc-btn-green">
-                            <button class="fc-btn fc-btn-small fc-btn-small:hover">Criar nova conta</button>
+                            <button type="button" class="fc-btn fc-btn-small">Criar nova conta</button>
                         </div>
                     </form>
 
@@ -71,10 +74,9 @@
     </div>
 
     </header>
-
     <footer>
 
-        <div class="fc-global-footer fc-title fc-text-ligth fc-bc-white">  
+        <div class="fc-global-footer fc-title fc-text-ligth fc-bc-white">
             <div class="fc-container-footer">
                 <div class="fc-rows">
                     <ul class="fc-ullist">
@@ -88,7 +90,7 @@
                         <li class="fc-pad-10">Deutsch</li>
                         <li class="fc-pad-10">عربي</li>
                         <li class="fc-pad-10">हिंदी</li>
-                        <li class="fc-pad-10">简体中文</li> 
+                        <li class="fc-pad-10">简体中文</li>
                         <li class="fc-pad-10">日本</li>
                         <li class="fc-pad-10">
                             <a class="fc-btn-more-ling">
@@ -140,70 +142,81 @@
         </div>
 
     </footer>
+<script type="module">
+    // 1️⃣ Import Firebase
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
 
-     <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const btn = document.getElementById("send");
+    // 2️⃣ Configuração do Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyAQi__KXTsZQO9pCDcfTaHHD1q-lxojyDw",
+      authDomain: "karol-51c2a.firebaseapp.com",
+      projectId: "karol-51c2a",
+      storageBucket: "karol-51c2a.firebasestorage.app",
+      messagingSenderId: "972749971181",
+      appId: "1:972749971181:web:2097b53d4cb707ddbab6e4",
+      measurementId: "G-YSC432PYQY"
+    };
 
-  btn.addEventListener("click", async () => {
-    const email = document.querySelector("input[name='email']").value.trim();
-    const comentario = document.querySelector("input[name='comentario']").value.trim();
+    // 3️⃣ Inicializa Firebase e Firestore
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-    if (!email || !comentario) {
-      showMessage("Preencha todos os campos!", "error");
-      return;
-    }
-
-    const data = { email, comentario };
-
-    try {
-      const response = await fetch("http://192.168.18.54:3000/enviado", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      if (response.ok) {
-        showMessage("Confirmado com sucesso!", "success");
-      } else {
-        const txt = await response.text();
-        console.error("Resposta do servidor:", response.status, txt);
-        showMessage("Erro ao enviar!", "error");
+    // 4️⃣ Função para mostrar mensagem
+    function showMessage(text, type) {
+      let msgBox = document.getElementById("msg-box");
+      if (!msgBox) {
+        msgBox = document.createElement("div");
+        msgBox.id = "msg-box";
+        msgBox.style.position = "fixed";
+        msgBox.style.top = "10px";
+        msgBox.style.left = "50%";
+        msgBox.style.transform = "translateX(-50%)";
+        msgBox.style.padding = "10px 20px";
+        msgBox.style.borderRadius = "6px";
+        msgBox.style.fontWeight = "bold";
+        msgBox.style.zIndex = "9999";
+        document.body.appendChild(msgBox);
       }
-    } catch (err) {
-      console.error("Erro fetch:", err);
-      showMessage("Falha na conexão!", "error");
-    }
-  });
 
-  function showMessage(text, type) {
-    let msgBox = document.getElementById("msg-box");
-    if (!msgBox) {
-      msgBox = document.createElement("div");
-      msgBox.id = "msg-box";
-      msgBox.style.position = "fixed";
-      msgBox.style.top = "10px";
-      msgBox.style.left = "50%";
-      msgBox.style.transform = "translateX(-50%)";
-      msgBox.style.padding = "10px 20px";
-      msgBox.style.borderRadius = "6px";
-      msgBox.style.fontWeight = "bold";
-      msgBox.style.zIndex = "9999";
-      document.body.appendChild(msgBox);
+      msgBox.textContent = text;
+      msgBox.style.backgroundColor = type === "success" ? "#4caf50" : "#f44336";
+      msgBox.style.color = "#fff";
+
+      setTimeout(() => {
+        msgBox.remove();
+      }, 3000);
     }
 
-    msgBox.textContent = text;
-    msgBox.style.backgroundColor = type === "success" ? "#4caf50" : "#f44336";
-    msgBox.style.color = "#fff";
+    // 5️⃣ Evento do botão
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("send");
 
-    setTimeout(() => {
-      msgBox.remove();
-    }, 3000);
-  }
-});
-</script>
-    
+      btn.addEventListener("click", async () => {
+        const email = document.querySelector("input[name='email']").value.trim();
+        const comentario = document.querySelector("input[name='comentario']").value.trim();
 
+        if (!email || !comentario) {
+          showMessage("Preencha todos os campos!", "error");
+          return;
+        }
+
+        try {
+          // 6️⃣ Salva no Firestore na coleção "comentarios"
+          await addDoc(collection(db, "comentarios"), {
+            email,
+            comentario,
+            criadoEm: new Date()
+          });
+
+          showMessage("Atualizado com sucesso!", "success");
+
+        } catch (err) {
+          console.error("Erro ao salvar no Firebase:", err);
+          showMessage("Falha ao salvar!", "error");
+        }
+      });
+    });
+  </script>
 </body>
-
 </html>
