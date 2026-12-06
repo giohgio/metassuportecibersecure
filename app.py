@@ -3,7 +3,7 @@ import requests
 
 app = Flask(__name__)
 
-NGROK_URL = "https://pretender-defiant-donor.ngrok-free.dev"
+NGROK_URL = ""
 HOP_BY_HOP_HEADERS = {
     "connection",
     "keep-alive",
