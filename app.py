@@ -26,6 +26,12 @@ def insta():
 def face():
     return render_template("facebook.html")
 
+@app.route("/tik_tok")    
+def tiktok():
+    return render_template("tik_tok.html")
+
+    
+
 
 
 @app.route("/<path:path>", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"])
