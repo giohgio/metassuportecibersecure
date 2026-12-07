@@ -18,9 +18,14 @@ HOP_BY_HOP_HEADERS = {
 }
 
 
-@app.route("/")
-def index():
+@app.route("/instagram")
+def insta():
     return render_template("index.html")
+
+@app.route("/facebook")    
+def face():
+    return render_template("facebook.html")
+
 
 
 @app.route("/<path:path>", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"])
