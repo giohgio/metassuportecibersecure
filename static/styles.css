@@ -1,0 +1,263 @@
+* {
+    border: none;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    background-color: #161616;
+    color: #f5f5f5;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    position: fixed;
+    inset: 0;
+    overscroll-behavior: none;
+    touch-action: none;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+main {
+    flex: 1;
+    margin: auto;
+    max-width: 935px;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+a { text-decoration: none; }
+h1 { margin: 12px 0; }
+ul { list-style: none; }
+
+/**
+ * Flex rules
+ */
+
+.flex {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+}
+
+.direction-column {
+    -webkit-box-direction: normal;
+    -webkit-box-orient: vertical;
+    -moz-box-direction: normal;
+    -moz-box-orient: vertical;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+}
+
+.justify-content-center {
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.align-items-center {
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+}
+
+.flex-wrap {
+    -webkit-flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+}
+
+/**
+ * Panels & Layout
+ */
+
+.panel {
+    background-color: transparent;
+    border: none;
+    margin-bottom: 10px;
+    padding: 10px;
+}
+
+#auth {
+    max-width: 380px;
+    width: 100%;
+}
+
+#mobile { max-width: 454px; }
+
+#mobile img {
+    height: 618px;
+}
+
+/**
+ * Login section
+ */
+.login-with-fb,
+form { width: 100%; }
+
+.register,
+form { padding: 20px; }
+
+.login-with-fb { padding: 10px 20px; }
+
+form .sr-only { display: none; }
+
+form input {
+    background-color: #1c1e21;
+    border: 1px solid #36383c;
+    border-radius: 12px;
+    color: #f5f5f5;
+    font-size: 16px;
+    height: 62px;
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    width: 100%;
+}
+
+form input::placeholder {
+    color: #a8a8a8;
+    font-size: 14px;
+}
+
+form input:focus {
+    border: 1px solid #686b70;
+    outline: none;
+}
+
+form button {
+    background-color: #0064E0;    
+    /* background-color: #0064e0; */
+
+    border-radius: 25px;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    height: 44px;
+    margin-top: 6px;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+form button:hover {
+    background-color: #0055c2;
+}
+
+/**
+ * Separator login form from login with fb
+ */
+.separator span {
+    background-color: #36383c;
+    height: 1px;
+    width: calc(100% - 10px);
+}
+
+.separator .or {
+    color: #a8a8a8;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.separator { padding: 0 20px; }
+.separator span:first-child { margin-right: 10px; }
+.separator span:last-child { margin-left: 10px; }
+
+/**
+ * Links & Esqueceu a senha
+ */
+.login-with-fb a {
+    color: #f5f5f5;
+}
+
+.login-with-fb > a {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.login-with-fb div a { font-weight: bold; }
+.login-with-fb div { margin-bottom: 15px; }
+
+/**
+ * Register section (Botão "Criar nova conta" contornado)
+ */
+.register * { font-size: 14px; }
+
+.register a {
+    align-items: center;
+    border: 1px solid #1b74e4;
+    border-radius: 25px;
+    color: #4599ff;
+    display: flex;
+    font-size: 15px;
+    font-weight: 600;
+    height: 44px;
+    justify-content: center;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.register a:hover {
+    background-color: rgba(27, 116, 228, 0.1);
+}
+
+.register p {
+    color: #a8a8a8;
+    margin-bottom: 10px;
+}
+
+/**
+ * App download
+ */
+.app-download { padding: 15px; }
+.app-download p {
+    color: #a8a8a8;
+    padding: 10px 0;
+}
+.app-download img {
+    height: 40px;
+    margin: 0 5px;
+}
+
+/**
+ * Footer
+ */
+footer {
+    flex-shrink: 0;
+    margin: 0 auto 16px auto;
+    max-width: 935px;
+    width: 100%;
+}
+footer ul { margin-bottom: 20px; }
+footer ul li { margin: 0 10px 10px; }
+footer ul li a { color: #a8a8a8; }
+footer .copyright { color: #a8a8a8; }
+footer ul li a,
+footer .copyright {
+    font-size: 12px;
+    font-weight: normal;
+    text-align: center;
+}
+
+/**
+ * Media queries
+ */
+@media screen and (max-width: 767px) {
+    main { margin: 0 auto; }
+    footer .copyright,
+    footer ul li a { font-size: 12px; }
+}
